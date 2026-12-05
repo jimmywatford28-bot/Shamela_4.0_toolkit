@@ -1,0 +1,3 @@
+# Optional fallback only: tools/fastjet.py reads Jet3/Jet4 .mdb/.bok and
+# shelf volumes in pure Python stdlib with zero third-party packages required.
+# access_parser
