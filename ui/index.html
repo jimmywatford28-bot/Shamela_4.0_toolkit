@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محرر الشاملة 4.4 — Shamela Editor</title>
+<link rel="stylesheet" href="ui/style.css?v=4.11.17">
+</head>
+<body class="rtl">
+<div class="app">
+
+  <!-- ================= top bar ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
+          <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/>
+          <path d="M9 7h6M9 10.5h4"/>
+        </svg>
+      </span>
+      <div class="brandtext">
+        <b data-i18n="app_title">محرر الشاملة</b>
+        <small>Shamela Editor <span class="verchip" id="ver">4.4</span></small>
+      </div>
+    </div>
+
+    <div class="libinfo">
+      <span class="chip path" id="libpill" title="">—</span>
+      <span class="chip" id="countpill">—</span>
+    </div>
+
+    <div class="gsearch">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="globalq" placeholder="ابحث في كل الكتب… (Enter)" data-i18n-ph="global_ph">
+      <kbd>/</kbd>
+    </div>
+
+    <div class="topactions">
+      <span class="chip status" id="chip_index">—</span>
+      <button class="iconbtn" id="themebtn" title="الوضع الليلي / الفاتح">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="btn ghost small" id="langbtn">English</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- ================= rail ================= -->
+    <nav class="tabs rail" id="tabs">
+      <button data-tab="library" class="active">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+        <span data-i18n="nav_library">المكتبة</span></button>
+      <button data-tab="authors">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span>
+        <span data-i18n="tab_authors">المؤلفون</span><span class="count" id="c_auth"></span></button>
+      <button data-tab="order">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4 4 7M7 4l3 3"/><path d="M17 20V4M17 20l-3-3M17 20l3-3"/></svg></span>
+        <span data-i18n="tab_order">الترتيب</span></button>
+      <button data-tab="import">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        <span data-i18n="tab_import">استيراد</span></button>
+      <button data-tab="transfer">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span>
+        <span data-i18n="tab_transfer">النقل</span></button>
+      <button data-tab="old">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg></span>
+        <span data-i18n="tab_old">القديمة</span></button>
+      <button data-tab="integrity">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7.4 7 9 4-1.6 7-5 7-9V6z"/><path d="M9.5 12h5M12 9.5v5"/></svg></span>
+        <span data-i18n="tab_integrity">الفحص</span></button>
+      <button data-tab="backups">
+        <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.6"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></span>
+        <span data-i18n="tab_backups">النسخ</span></button>
+      <span class="railfill"></span>
+      <span class="railnote small" data-i18n="rail_note">أغلق الشاملة قبل الحفظ</span>
+    </nav>
+
+    <main>
+      <!-- ================= connect ================= -->
+      <div id="connect" class="card pad" style="display:none">
+        <h2 class="page" data-i18n="connect_title">اختر مجلد الشاملة</h2>
+        <p class="hint" data-i18n="connect_hint">المجلد الذي يحتوي على <code>database/master.db</code>. اترك البرنامج مغلقًا أثناء التعديل.</p>
+        <div class="row" style="margin-bottom:12px">
+          <input type="text" id="connectpath" placeholder="/home/user/Documents/shamela" style="flex:1;min-width:280px">
+          <button class="btn primary" id="connectbtn" data-i18n="connect_go">اتصال</button>
+        </div>
+        <div id="candidates"></div>
+      </div>
+
+      <!-- ================= LIBRARY: three panes ================= -->
+      <section id="tab-library" class="tabpane paneview">
+
+        <!-- 1) categories -->
+        <aside class="pane cats">
+          <header class="pane-head">
+            <h2 data-i18n="pane_cats">أقسام الكتب</h2>
+            <span class="chip" id="c_cat">—</span>
+          </header>
+          <div class="pane-tools">
+            <input type="search" id="catq" placeholder="بحث في الأقسام…" data-i18n-ph="cat_search">
+          </div>
+          <ul class="catlist" id="catlist"></ul>
+          <footer class="pane-foot">
+            <div class="row tight">
+              <input type="text" id="newcat" placeholder="اسم قسم جديد" data-i18n-ph="ph_new_cat">
+              <button class="btn small primary" id="addcat" title="إضافة قسم" data-i18n-title="cat_add">＋</button>
+            </div>
+            <div class="row tight">
+              <button class="btn small" id="savecatorder" data-i18n="cat_save">حفظ الترتيب</button>
+              <button class="btn small ghost" id="alphacat" data-i18n="cat_alpha">أبجدي</button>
+              <span class="small muted" id="catstatus"></span>
+            </div>
+            <div class="row tight">
+              <button class="btn small danger" id="nukeopen" data-i18n="nuke_open">مكتبة جديدة من الصفر…</button>
+            </div>
+          </footer>
+        </aside>
+
+        <!-- 2) books of the category -->
+        <section class="pane books">
+          <header class="pane-head">
+            <div class="titlewrap">
+              <h2 id="pane-cat-title" data-i18n="pane_books">كتب القسم</h2>
+              <span class="chip" id="booktotal">—</span>
+            </div>
+            <div class="pane-actions">
+              <select id="ftext" title="الكتب الموجودة في المكتبة">
+                <option value="all" data-i18n="opt_text_all">كل الكتب</option>
+                <option value="in" data-i18n="opt_text_in">في المكتبة فقط</option>
+                <option value="out" data-i18n="opt_text_out">غير الموجودة فقط</option>
+              </select>
+              <span class="chip" id="textchip" title="">—</span>
+              <select id="fhidden" title="المخفية">
+                <option value="no" data-i18n="opt_hidden_no">غير المخفية</option>
+                <option value="all" data-i18n="opt_hidden_all">الكل</option>
+                <option value="only" data-i18n="opt_hidden_only">المخفية فقط</option>
+              </select>
+              <select id="forder" title="الترتيب">
+                <option value="id" data-i18n="opt_order_id">رقم الكتاب</option>
+                <option value="name" data-i18n="opt_order_name">الاسم</option>
+                <option value="date" data-i18n="opt_order_date">التاريخ</option>
+                <option value="author" data-i18n="opt_order_author">المؤلف</option>
+              </select>
+            </div>
+          </header>
+          <div class="pane-tools">
+            <input type="search" id="fq" placeholder="بحث في هذا القسم — الاسم أو المؤلف أو الرقم" data-i18n-ph="books_search">
+            <button class="btn small" id="searchbtn" data-i18n="search">بحث</button>
+            <button type="button" class="btn small ghost" id="selectallcatbtn" data-i18n="select_all_matching">تحديد الكل</button>
+          </div>
+          <select id="fcat" class="visually-hidden"><option value="all">كل الأقسام</option></select>
+          <div class="selbanner" id="bookselbanner" style="display:none"></div>
+
+          <div class="tablewrap">
+            <table class="grid" id="booktable">
+              <thead><tr>
+                <th class="cb"><input type="checkbox" id="checkall"></th>
+                <th class="num col-id">#</th>
+                <th data-i18n="th_book_name">اسم الكتاب</th>
+                <th data-i18n="th_author">المؤلف</th>
+                <th class="col-cat" data-i18n="th_category">القسم</th>
+                <th class="num col-date" data-i18n="th_year">السنة</th>
+                <th class="col-act"></th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="pager" id="pager" style="display:none">
+            <button class="btn small" id="prevpage" data-i18n="prev">‹ السابق</button>
+            <span class="small muted" id="pageinfo"></span>
+            <button class="btn small" id="nextpage" data-i18n="next">التالي ›</button>
+            <label class="pager-size">
+              <span class="small muted" data-i18n="per_page">لكل صفحة</span>
+              <select id="fperpage" title="عدد الكتب في الصفحة" data-i18n-title="per_page">
+                <option value="50">50</option>
+                <option value="100" selected>100</option>
+                <option value="250">250</option>
+                <option value="500">500</option>
+                <option value="1000">1000</option>
+                <option value="2000">2000</option>
+                <option value="5000">5000</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="bulktray" id="bulkbar" style="display:none">
+            <div class="bulkhead">
+              <span class="sel" id="selcount">0</span>
+              <button type="button" class="btn small ghost" id="bulkselectall" style="display:none"></button>
+            </div>
+            <div class="bulkrow">
+              <select id="bulkcat" class="visually-hidden" title="نقل إلى قسم"></select>
+              <div class="catcombo" id="bulkcatcombo">
+                <input type="text" id="bulkcatinput" autocomplete="off"
+                       placeholder="اكتب اسم القسم أو اختر…" data-i18n-ph="ph_cat_pick">
+                <button type="button" class="btn small ghost catcombo-btn" id="bulkcatbtn"
+                        title="عرض كل الأقسام" data-i18n-title="cat_list_title" aria-expanded="false">▾</button>
+              </div>
+              <button class="btn small" id="bulkmove" data-i18n="bulk_move">نقل</button>
+              <span class="sep"></span>
+              <input type="text" id="bulkauthor" list="authorhints" autocomplete="off"
+                     placeholder="مؤلف جديد أو موجود — أو اختر من القائمة"
+                     data-i18n-ph="ph_author_pick">
+              <button class="btn small" id="bulkauthorpick" title="اعرض قائمة المؤلفين"
+                      data-i18n-title="pick_author_title" data-i18n="pick_author">قائمة</button>
+              <input type="text" id="bulkdeath" list="deathhints" placeholder="الوفاة: 1443 / معاصر" style="width:150px" data-i18n-ph="ph_death">
+              <button class="btn small" id="bulkauthorbtn" data-i18n="bulk_assign">تعيين</button>
+              <span class="small muted" id="bulkauthorstate"></span>
+            </div>
+            <div class="authorpick" id="bulkauthorpanel" style="display:none"></div>
+            <div class="bulkrow">
+              <button class="btn small" id="bulkhide" data-i18n="bulk_hide">إخفاء</button>
+              <button class="btn small" id="bulkunhide" data-i18n="bulk_show">إظهار</button>
+              <button class="btn small" id="bulkappend" data-i18n="bulk_append">إلحاق بآخر القسم</button>
+              <button class="btn small" id="bulkindex" data-i18n="bulk_index">تحديث الفهرسة</button>
+              <button class="btn small primary" id="bulkmerge" data-i18n="bulk_merge">دمج المحدد…</button>
+              <button class="btn small danger" id="bulkdelete" data-i18n="bulk_delete">حذف</button>
+              <button class="btn small ghost" id="bulkclear" data-i18n="bulk_clear">إلغاء التحديد</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3) book card — the panel only exists while a book is open -->
+        <section class="pane cardpane" id="cardpane">
+          <div class="drawer hidden" id="drawer">
+            <header>
+              <h3 id="dtitle">كتاب</h3>
+              <button class="iconbtn" id="dclose" title="إغلاق">✕</button>
+            </header>
+            <div class="body" id="dbody"></div>
+            <footer>
+              <button class="btn" id="dcancel">إلغاء</button>
+              <button class="btn primary" id="dsave">حفظ التعديلات</button>
+            </footer>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= authors (Shamela master-detail screen) ================= -->
+      <section id="tab-authors" class="tabpane paneview authview" style="display:none">
+
+        <!-- 1) authors list (right in RTL, left in LTR — matching classic Shamela) -->
+        <aside class="pane authlistpane">
+          <header class="pane-head">
+            <h2 data-i18n="auth_title">المؤلفون</h2>
+            <span class="chip" id="atotal">—</span>
+          </header>
+          <div class="authsortbar">
+            <div class="segbar" id="authsort" role="group">
+              <button type="button" class="btn small active" data-asort="alpha" data-i18n="auth_sort_alpha">أبجديًا</button>
+              <button type="button" class="btn small" data-asort="death" data-i18n="auth_sort_death">حسب الوفيات</button>
+              <button type="button" class="btn small" data-asort="books" data-i18n="auth_sort_books">الأكثر كتبًا</button>
+            </div>
+            <label class="checkline small"><input type="checkbox" id="aempty"> <span data-i18n="only_empty">بلا كتب فقط</span></label>
+          </div>
+          <div class="pane-tools">
+            <input type="search" id="aq" placeholder="بحث عن مؤلف بالاسم أو الرقم…" data-i18n-ph="ph_author_search">
+            <button class="btn small" id="asearch" data-i18n="search">بحث</button>
+          </div>
+          <ul class="catlist authlist" id="authlist"></ul>
+          <div class="pager authpager" id="authpager"></div>
+          <footer class="pane-foot authaddfoot">
+            <div class="row tight">
+              <input type="text" id="newauthname" placeholder="اسم مؤلف جديد…" data-i18n-ph="auth_new_name">
+              <input type="text" id="newauthdeath" list="deathhints" placeholder="الوفاة: 468 / معاصر" data-i18n-ph="ph_death" style="width:128px">
+              <button class="btn small primary" id="addauthbtn" data-i18n-title="auth_add_btn" title="إضافة مؤلف">＋</button>
+            </div>
+          </footer>
+        </aside>
+
+        <!-- 2) selected author profile, biography & full books list -->
+        <section class="pane authdetailpane">
+          <div class="emptystate" id="authempty">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
+            <b data-i18n="auth_pick_prompt">اختر مؤلفًا من القائمة لعرض ترجمته وكتبه</b>
+            <span class="small muted" data-i18n="auth_hint">عدّل الاسم أو سنة الوفاة، واعرض جميع كتبه، أو انقل كتابًا إلى مؤلف آخر.</span>
+          </div>
+
+          <div class="authdetail" id="authdetail" style="display:none">
+            <header class="pane-head authdetailhead">
+              <div class="titlewrap">
+                <h2 id="authdname">—</h2>
+                <span class="chip" id="authdid">—</span>
+                <span class="chip" id="authdbooks">—</span>
+                <span class="badge" id="authddeathbadge">—</span>
+              </div>
+              <div class="pane-actions">
+                <button class="btn small" id="authopenlibbtn" data-i18n="auth_open_lib">تصفح في المكتبة</button>
+                <button class="btn small" id="authcopybtn" data-i18n="auth_copy">نسخ</button>
+                <button class="btn small" id="authmergebtn" data-i18n="merge">دمج في…</button>
+                <button class="btn small danger" id="authdelbtn" data-i18n="del">حذف</button>
+              </div>
+            </header>
+
+            <div class="authprofile">
+              <div class="authfields">
+                <label class="field">
+                  <span data-i18n="th_name">الاسم</span>
+                  <input type="text" id="autheditname" autocomplete="off">
+                </label>
+                <label class="field authdeathfield">
+                  <span class="row tight">
+                    <span data-i18n="death">الوفاة</span>
+                    <button type="button" class="iconbtn tinybtn" id="authdeathhelpbtn" title="؟">?</button>
+                    <span class="small muted" id="autheditdeathnum"></span>
+                  </span>
+                  <input type="text" id="autheditdeath" list="deathhints" placeholder="1443 · بعد 272 · ق 4 · معاصر" data-i18n-ph="death_hint">
+                </label>
+                <div class="authsavecol">
+                  <button class="btn primary" id="authsavebtn" data-i18n="save_changes">حفظ التعديلات</button>
+                </div>
+              </div>
+              <div class="authdeathhelp small muted" id="authdeathhelp" style="display:none" data-i18n="auth_death_guide"></div>
+            </div>
+
+            <details class="authbiowrap" id="authbiowrap">
+              <summary>
+                <span data-i18n="auth_bio_title">بطاقة وترجمة المؤلف</span>
+                <span class="badge" id="authbiostate">—</span>
+              </summary>
+              <div class="authbiobody">
+                <textarea id="authbio" rows="4" spellcheck="false" placeholder="ترجمة المؤلف في فهرس البرنامج (store/author)…" data-i18n-ph="auth_bio_ph"></textarea>
+                <div class="row tight">
+                  <button class="btn small primary" id="authbiosave" data-i18n="auth_bio_save">حفظ الترجمة</button>
+                  <span class="small muted" id="authbiomsg"></span>
+                </div>
+              </div>
+            </details>
+
+            <div class="authbookssec">
+              <div class="authbooksbar">
+                <div class="row tight">
+                  <h3 id="authbookstitle" data-i18n="auth_books_title">كتب المؤلف</h3>
+                  <span class="chip" id="authbookscount">0</span>
+                </div>
+                <div class="row tight authbooksctrls">
+                  <input type="search" id="authbooksq" placeholder="تصفية كتب هذا المؤلف…" data-i18n-ph="auth_books_filter">
+                  <select id="authbooksorder">
+                    <option value="date" data-i18n="opt_order_date">التاريخ</option>
+                    <option value="name" data-i18n="opt_order_name">الاسم</option>
+                    <option value="category" data-i18n="category">القسم</option>
+                    <option value="id" data-i18n="opt_order_id">رقم الكتاب</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bulktray authbooksbulk" id="authbooksbulk" style="display:none">
+                <span class="sel" id="authbooksselcount">0</span>
+                <div class="bulkrow">
+                  <button class="btn small primary" id="authbulkmovebtn" data-i18n="auth_move_selected">نقل المحدد إلى مؤلف آخر…</button>
+                  <button class="btn small ghost" id="authbulkclearbtn" data-i18n="bulk_clear">إلغاء التحديد</button>
+                </div>
+              </div>
+
+              <div class="tablewrap">
+                <table class="grid" id="authbookstable">
+                  <thead><tr>
+                    <th class="cb"><input type="checkbox" id="authbooksselall"></th>
+                    <th class="num col-id" data-i18n="th_id">#</th>
+                    <th data-i18n="th_book_name">اسم الكتاب</th>
+                    <th data-i18n="th_category">القسم</th>
+                    <th class="num col-date" data-i18n="th_year">السنة</th>
+                    <th class="col-act"></th>
+                  </tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= order ================= -->
+      <section id="tab-order" class="tabpane" style="display:none">
+        <div class="pagewrap">
+          <h2 class="page" data-i18n="order_title">ترتيب الكتب داخل القسم</h2>
+          <div class="banner">
+            <span class="bicon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+            <div data-i18n="order_warn">البرنامج يرتّب كتب القسم تلقائيًا حسب: سنة النشر ثم اسم المؤلف ثم اسم الكتاب. لفرض ترتيبك الخاص يكتب المحرر أرقام الترتيب في حقل سنة النشر، فتظهر بطاقة الكتاب «تاريخ النشر بالشاملة: 1، 2، 3…» بدل السنة الحقيقية. السنة الحقيقية محفوظة، وزر «إرجاع التواريخ» يعيدها في أي وقت.</div>
+          </div>
+          <div class="toolbar">
+            <select id="ocat"></select>
+            <button class="btn" id="oload" data-i18n="load">تحميل</button>
+            <button class="btn primary" id="oapply" data-i18n="apply_order">تطبيق ترتيبي</button>
+            <button class="btn" id="orestore" data-i18n="restore_dates">إرجاع التواريخ الحقيقية</button>
+            <button class="btn" id="oalpha" data-i18n="alpha">ترتيب أبجدي</button>
+            <span class="small muted" id="ostate"></span>
+          </div>
+          <div class="split two">
+            <div class="card">
+              <div class="pad cardhead"><b data-i18n="sort_label">ترتيبك أنت</b> <span class="small muted" data-i18n="drag_hint_short">— اسحب لتغيير الموضع</span></div>
+              <ul class="ordlist" id="omine"></ul>
+            </div>
+            <div class="card">
+              <div class="pad cardhead"><b data-i18n="app_label">ما يعرضه البرنامج الآن</b></div>
+              <ul class="ordlist" id="oapp" style="cursor:default"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= integrity ================= -->
+      <!-- ============ import text documents (4.6) ============ -->
+      <section id="tab-import" class="tabpane" style="display:none">
+        <h2 class="page" data-i18n="imp_title">استيراد ملفات نصية — كتبٌ من ملفات وورد وtxt وصفحات ويب</h2>
+        <p class="hint" data-i18n="imp_hint"></p>
+
+        <div class="card pad impadd">
+          <div class="bulkrow">
+            <label class="btn small primary filelabel">
+              <input type="file" id="impfiles" multiple hidden
+                     accept=".txt,.text,.md,.rtf,.docx,.doc,.html,.htm,.zip,.bok">
+              <span data-i18n="imp_pick">أضف ملفات من هذا الجهاز…</span>
+            </label>
+            <span class="muted small" data-i18n="imp_or">أو</span>
+            <input type="text" id="imppath" data-i18n-ph="imp_path_ph"
+                   placeholder="مسار مجلد أو ملف على هذا الجهاز، مثال: ~/Documents/كتب" style="flex:1;min-width:220px">
+            <button class="btn small" id="impscan" data-i18n="imp_add_path">أضف من المسار</button>
+            <button class="btn small ghost" id="impclear" data-i18n="imp_clear_all">إفراغ القائمة</button>
+          </div>
+          <div class="small muted" id="impstate"></div>
+          <div class="small muted" id="impskipped"></div>
+        </div>
+
+        <div class="card">
+          <table class="grid" id="imptable">
+            <thead><tr>
+              <th data-i18n="th_imp_name">الملف</th>
+              <th data-i18n="th_imp_kind">النوع</th>
+              <th class="num" data-i18n="th_imp_size">الحجم</th>
+              <th class="num" data-i18n="th_imp_pages">الصفحات</th>
+              <th class="num" data-i18n="th_imp_titles">العناوين</th>
+              <th class="col-act"></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card pad">
+          <div class="impgrid">
+            <label class="field">
+              <span data-i18n="imp_page_chars">حجم الصفحة (حرفًا)</span>
+              <input type="number" id="imppagechars" value="1800" min="400" max="20000">
+            </label>
+            <label class="field">
+              <span data-i18n="imp_title_mode">العناوين</span>
+              <select id="imptitlemode">
+                <option value="auto" data-i18n="imp_tm_auto">تلقائي: أنماط العناوين والسطور القصيرة</option>
+                <option value="styles" data-i18n="imp_tm_styles">عناوين الملف فقط</option>
+                <option value="none" data-i18n="imp_tm_none">بلا عناوين</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="imp_author">المؤلف</span>
+              <span class="inline">
+                <input type="text" id="impauthor" list="authorhints" autocomplete="off"
+                       data-i18n-ph="ph_author_pick">
+                <button class="btn small" id="impauthorpick" data-i18n="pick_author">قائمة</button>
+              </span>
+              <span class="small muted" id="impauthorstate"></span>
+            </label>
+            <label class="field">
+              <span data-i18n="imp_category">القسم</span>
+              <select id="impcat"></select>
+            </label>
+            <label class="field">
+              <span data-i18n="imp_date">السنة</span>
+              <input type="text" id="impdate" inputmode="numeric" placeholder="1445">
+            </label>
+            <label class="field">
+              <span data-i18n="imp_name">اسم الكتاب (لِكتابٍ واحد من ملفٍّ واحد)</span>
+              <input type="text" id="impname" placeholder="" autocomplete="off">
+            </label>
+          </div>
+          <label class="field" style="margin-top:8px">
+            <span data-i18n="imp_betaka">بطاقة الكتاب — تُكتب في كل الكتب المستوردة</span>
+            <textarea id="impbetaka" rows="2"
+                      data-i18n-ph="imp_betaka_ph"></textarea>
+          </label>
+          <div class="bulkrow" style="margin-top:8px">
+            <label class="checkline"><input type="checkbox" id="imponesmallest" checked>
+              <span data-i18n="imp_smallest">الأصغر أولًا</span></label>
+            <label class="checkline"><input type="checkbox" id="imponlyone">
+              <span data-i18n="imp_one_book">كتاب واحد يجمع كل الملفات (كل ملف عنوان)</span></label>
+            <label class="checkline"><input type="checkbox" id="impmarker">
+              <span data-i18n="imp_marker_use">فاصل صفحات في النص:</span>
+              <input type="text" id="impmarkertext" value="***" style="width:64px">
+            </label>
+            <label class="checkline"><input type="checkbox" id="impdup">
+              <span data-i18n="imp_allow_dup">اقبل نسخة ثانية من كتاب موجود (ملفات bok)</span></label>
+          </div>
+          <div class="bulkrow">
+            <button class="btn" id="impinspect" data-i18n="imp_inspect">فحص الملفات</button>
+            <button class="btn primary" id="imprun" data-i18n="imp_run">استيراد</button>
+            <button class="btn danger" id="impstopbtn" data-i18n="old_stop" style="display:none">إيقاف</button>
+            <span class="small muted" id="impsummary"></span>
+          </div>
+          <div id="impprog" style="display:none;margin-top:8px">
+            <div class="prog"><div class="bar" id="impbar"></div></div>
+            <div class="small muted" id="impcurrent" style="margin-top:4px"></div>
+          </div>
+          <div class="authorpick" id="impauthorpanel" style="display:none"></div>
+          <div class="small muted" id="impwarn" style="margin-top:6px"></div>
+        </div>
+
+        <div class="card pad" id="impresult" style="display:none"></div>
+      </section>
+
+      <!-- ================= TRANSFER FROM ANOTHER LIBRARY (4.11) ================= -->
+      <section id="tab-transfer" class="tabpane" style="display:none">
+        <h2 class="page" data-i18n="tr_title">نقل كتب من مكتبة شاملة أخرى</h2>
+        <p class="hint" data-i18n="tr_hint"></p>
+
+        <div class="card pad">
+          <div class="bulkrow">
+            <input type="text" id="trpath" dir="ltr" data-i18n-ph="tr_path_ph" style="flex:1;min-width:300px">
+            <button class="btn primary" id="trscanbtn" data-i18n="tr_scan">افحص المكتبة</button>
+            <button class="btn ghost" id="trrescanbtn" data-i18n="old_rescan"
+                    title="يقرأ المكتبة المصدر من جديد، ولو كان فهرسها محفوظًا">إعادة الفحص</button>
+            <button class="btn danger small" id="trscanstopbtn" data-i18n="old_stop" style="display:none">إيقاف</button>
+            <span class="small muted" id="trscanstate"></span>
+            <span class="small muted oldcached" id="trcached"></span>
+          </div>
+          <div id="trscanprog" style="display:none;margin-top:8px">
+            <div class="prog"><div class="bar" id="trscanbar"></div></div>
+            <div class="small muted" id="trscancounts" style="margin-top:4px"></div>
+          </div>
+          <div class="small muted oldwhere" id="trwhere"></div>
+          <div class="bulkrow oldprofiles">
+            <span class="small muted" data-i18n="prof_title">ملفات المكتبات المفحوصة</span>
+            <select id="trprofilelist" style="min-width:190px">
+              <option value="" data-i18n="prof_none">— لا ملف —</option>
+            </select>
+            <button class="btn small" id="trprofileload" data-i18n="prof_load">تحميل</button>
+            <button class="btn small ghost" id="trprofilesave" data-i18n="prof_save">حفظ باسم…</button>
+            <button class="btn small ghost" id="trprofiledel" data-i18n="prof_del">حذف</button>
+            <span class="small muted" id="trprofilestate"></span>
+          </div>
+          <div class="small muted" data-i18n="prof_hint"></div>
+        </div>
+
+        <div class="card pad" id="trsummary" style="display:none">
+          <div class="oldchips" id="trchips"></div>
+          <div class="small muted" id="trref"></div>
+          <div class="small muted" id="trcats"></div>
+          <div class="bulkrow oldpolicy">
+            <label class="checkline"><input type="checkbox" id="ptrforce">
+              <span data-i18n="tr_pol_force">المكرر الموجود في مكتبتك: أضفه للتحديد (نسخة ثانية)</span></label>
+            <label class="checkline"><input type="checkbox" id="ptredit">
+              <span data-i18n="tr_pol_edit">الطبعات الأخرى: أضفها للتحديد</span></label>
+            <label class="checkline"><input type="checkbox" id="ptrstate">
+              <span data-i18n="tr_pol_state">ما نُقل في مرة سابقة: أضفه للتحديد</span></label>
+            <label class="checkline"><input type="checkbox" id="trhidden">
+              <span data-i18n="tr_keep_hidden">احفظ علامة الإخفاء كما في المصدر</span></label>
+            <label class="checkline" style="gap:8px">
+              <span data-i18n="tr_category">القسم في هذه المكتبة</span>
+              <select id="trcat"><option value="" data-i18n="tr_cat_source">كما في المصدر</option></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="card oldpanes" id="trlists" style="display:none">
+          <aside class="oldcats" id="trcatpane">
+            <div class="oldcathead">
+              <span data-i18n="tr_cats_title">أقسام المكتبة المنقولة منها</span>
+              <span class="small muted" id="trcatcount"></span>
+            </div>
+            <input type="search" id="trcatq" class="oldcatq" data-i18n-ph="old_cat_search">
+            <select id="trcatsort" class="oldcatsort" data-i18n-title="old_cat_sort">
+              <option value="source" data-i18n="tr_cat_sort_source">ترتيب المكتبة المصدر</option>
+              <option value="count" data-i18n="old_cat_sort_count">الأكثر كتبًا</option>
+              <option value="name" data-i18n="old_cat_sort_name">أبجدي</option>
+            </select>
+            <div class="oldcatlist" id="trcatlist"></div>
+          </aside>
+          <div class="oldbooks">
+          <div class="oldtabs">
+            <button class="btn small" data-trtab="new" id="trtabnew">—</button>
+            <button class="btn small" data-trtab="dupe" id="trtabdupe">—</button>
+            <button class="btn small" data-trtab="notext" id="trtabmiss">—</button>
+            <span class="railfill"></span>
+            <input type="search" id="trq" data-i18n-ph="old_search_ph" style="width:190px">
+            <button class="btn small ghost" id="trall" data-i18n="old_sel_all">الكل</button>
+            <button class="btn small ghost" id="trnone" data-i18n="old_sel_none">لا شيء</button>
+          </div>
+          <table class="grid oldgrid">
+            <thead><tr>
+              <th class="col-cb"><input type="checkbox" id="trheadcb"></th>
+              <th data-i18n="old_th_book">الكتاب</th>
+              <th data-i18n="old_th_author">المؤلف</th>
+              <th data-i18n="old_th_cat">القسم</th>
+              <th class="num" data-i18n="old_th_bkid">bkid</th>
+              <th data-i18n="old_th_state">الحالة</th>
+            </tr></thead>
+            <tbody id="trtbody"></tbody>
+          </table>
+          <div class="small muted oldmore" id="trmore"></div>
+          </div>
+        </div>
+
+        <div class="card pad" id="trrunbox" style="display:none">
+          <div class="bulkrow">
+            <button class="btn primary" id="trrunbtn" data-i18n="tr_run">انقل المحدد إلى هذه المكتبة</button>
+            <button class="btn danger" id="trstopbtn" data-i18n="old_stop" style="display:none">إيقاف</button>
+            <span class="small muted" id="trrunstate"></span>
+          </div>
+          <div id="trprog" style="display:none">
+            <div class="oldbars">
+              <div class="prog"><div class="bar" id="trbar1"></div></div>
+              <div class="prog seg" id="trseg">
+                <div class="seg-ok" id="trbar2"></div>
+                <div class="seg-skip" id="trbar3"></div>
+                <div class="seg-bad" id="trbar4"></div>
+              </div>
+            </div>
+            <div class="small" id="trcounts"></div>
+            <div class="small muted" id="trcurrent"></div>
+            <pre class="oldlog" id="trlog"></pre>
+            <div class="bulkrow">
+              <button class="btn small" id="trreportbtn" data-i18n="rep_open">تقرير هذه العملية</button>
+              <span class="small muted" id="trreportpath" dir="ltr"></span>
+            </div>
+            <pre class="oldreport" id="trreport"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= OLD SHAMELA LIBRARY (4.10) ================= -->
+      <section id="tab-old" class="tabpane" style="display:none">
+        <h2 class="page" data-i18n="old_title">مكتبة الشاملة القديمة — استيراد كاملة أو ما تختاره</h2>
+        <p class="hint" data-i18n="old_hint"></p>
+
+        <div class="card pad">
+          <div class="bulkrow">
+            <input type="text" id="oldpath" dir="ltr" data-i18n-ph="old_path_ph" style="flex:1;min-width:300px">
+            <button class="btn primary" id="oldscanbtn" data-i18n="old_scan">افحص المجلد</button>
+            <button class="btn ghost" id="oldrescanbtn" data-i18n="old_rescan"
+                    title="يقرأ المكتبة القديمة من جديد، ولو كان فهرسها محفوظًا">إعادة الفحص</button>
+            <button class="btn danger small" id="oldscanstopbtn" data-i18n="old_stop" style="display:none">إيقاف</button>
+            <span class="small muted" id="oldscanstate"></span>
+            <span class="small muted oldcached" id="oldcached"></span>
+          </div>
+          <div id="oldscanprog" style="display:none;margin-top:8px">
+            <div class="prog"><div class="bar" id="oldscanbar"></div></div>
+            <div class="small muted" id="oldscancounts" style="margin-top:4px"></div>
+          </div>
+          <div class="small muted oldwhere" id="oldwhere"></div>
+          <div class="bulkrow oldprofiles">
+            <span class="small muted" data-i18n="prof_title">ملفات المكتبات المفحوصة</span>
+            <select id="oldprofilelist" style="min-width:190px">
+              <option value="" data-i18n="prof_none">— لا ملف —</option>
+            </select>
+            <button class="btn small" id="oldprofileload" data-i18n="prof_load">تحميل</button>
+            <button class="btn small ghost" id="oldprofilesave" data-i18n="prof_save">حفظ باسم…</button>
+            <button class="btn small ghost" id="oldprofiledel" data-i18n="prof_del">حذف</button>
+            <span class="small muted" id="oldprofilestate"></span>
+          </div>
+          <div class="small muted" data-i18n="prof_hint"></div>
+        </div>
+
+        <div class="card pad" id="oldsummary" style="display:none">
+          <div class="oldchips" id="oldchips"></div>
+          <div class="small muted" id="oldref"></div>
+          <div class="small muted" id="oldcats"></div>
+          <div class="bulkrow oldpolicy">
+            <label class="checkline"><input type="checkbox" id="poldforce">
+              <span data-i18n="old_pol_force">المكرر: استورده رغم وجوده (نسخة ثانية)</span></label>
+            <label class="checkline"><input type="checkbox" id="poldedit">
+              <span data-i18n="old_pol_edit">المكرر: استورد الطبعات الأخرى</span></label>
+            <label class="checkline"><input type="checkbox" id="poldstate">
+              <span data-i18n="old_pol_state">أعد استيراد ما استُورد سابقًا</span></label>
+            <label class="checkline"><input type="checkbox" id="poldorphans">
+              <span data-i18n="old_pol_orphans">أضف كتبًا بلا بطاقة في الفهرس</span></label>
+          </div>
+        </div>
+
+        <div class="card oldpanes" id="oldlists" style="display:none">
+          <aside class="oldcats" id="oldcatpane">
+            <div class="oldcathead">
+              <span data-i18n="old_cats_title">أقسام المكتبة القديمة</span>
+              <span class="small muted" id="oldcatcount"></span>
+            </div>
+            <input type="search" id="oldcatq" class="oldcatq" data-i18n-ph="old_cat_search">
+            <select id="oldcatsort" class="oldcatsort" data-i18n-title="old_cat_sort">
+              <option value="source" data-i18n="old_cat_sort_source">ترتيب المكتبة القديمة</option>
+              <option value="count" data-i18n="old_cat_sort_count">الأكثر كتبًا</option>
+              <option value="name" data-i18n="old_cat_sort_name">أبجدي</option>
+            </select>
+            <div class="oldcatlist" id="oldcatlist"></div>
+          </aside>
+          <div class="oldbooks">
+          <div class="oldtabs">
+            <button class="btn small" data-oldtab="new" id="oldtabnew">—</button>
+            <button class="btn small" data-oldtab="dupe" id="oldtabdupe">—</button>
+            <button class="btn small" data-oldtab="missing" id="oldtabmiss">—</button>
+            <span class="railfill"></span>
+            <input type="search" id="oldq" data-i18n-ph="old_search_ph" style="width:190px">
+            <button class="btn small ghost" id="oldall" data-i18n="old_sel_all">الكل</button>
+            <button class="btn small ghost" id="oldnone" data-i18n="old_sel_none">لا شيء</button>
+          </div>
+          <table class="grid oldgrid">
+            <thead><tr>
+              <th class="col-cb"><input type="checkbox" id="oldheadcb"></th>
+              <th data-i18n="old_th_book">الكتاب في الشاملة القديمة</th>
+              <th data-i18n="old_th_author">المؤلف</th>
+              <th data-i18n="old_th_cat">القسم</th>
+              <th class="num" data-i18n="old_th_bkid">bkid</th>
+              <th data-i18n="old_th_state">الحالة</th>
+            </tr></thead>
+            <tbody id="oldtbody"></tbody>
+          </table>
+          <div class="small muted oldmore" id="oldmore"></div>
+          </div>
+        </div>
+
+        <div class="card pad" id="oldrunbox" style="display:none">
+          <div class="bulkrow">
+            <button class="btn primary" id="oldrunbtn" data-i18n="old_run">ابدأ الاستيراد</button>
+            <button class="btn danger" id="oldstopbtn" data-i18n="old_stop" style="display:none">إيقاف</button>
+            <span class="small muted" id="oldrunstate"></span>
+          </div>
+          <div id="oldprog" style="display:none">
+            <div class="oldbars">
+              <div class="prog"><div class="bar" id="oldbar1"></div></div>
+              <div class="prog seg" id="oldseg">
+                <div class="seg-ok" id="oldbar2"></div>
+                <div class="seg-skip" id="oldbar3"></div>
+                <div class="seg-bad" id="oldbar4"></div>
+              </div>
+            </div>
+            <div class="small" id="oldcounts"></div>
+            <div class="small muted" id="oldcurrent"></div>
+            <pre class="oldlog" id="oldlog"></pre>
+            <div class="bulkrow">
+              <button class="btn small" id="oldreportbtn" data-i18n="rep_open">تقرير هذه العملية</button>
+              <span class="small muted" id="oldreportpath" dir="ltr"></span>
+            </div>
+            <pre class="oldreport" id="oldreport"></pre>
+          </div>
+        </div>
+
+        <!-- 4.11.12: his #1 and #4 — an author the app can see, and a library of your own -->
+        <div class="card pad">
+          <h3 class="subhead" data-i18n="fix_title">صيانة ما بعد الاستيراد</h3>
+          <p class="hint" data-i18n="fix_authors_hint"></p>
+          <div class="bulkrow">
+            <select id="authrepairmode" data-i18n-title="fix_mode">
+              <option value="neighbor" data-i18n="fix_mode_neighbor">رقم الجار الأبجدي (الأنسب)</option>
+              <option value="append" data-i18n="fix_mode_append">أرقام في الآخر فقط</option>
+              <option value="alpha" data-i18n="fix_mode_alpha">ترقيم أبجدي لكل المؤلفين</option>
+            </select>
+            <button class="btn" id="authrepairdry" data-i18n="fix_dry">تجربة بلا كتابة</button>
+            <button class="btn primary" id="authrepair" data-i18n="fix_authors">أصلح المؤلفين الجدد</button>
+            <span class="small muted" id="authrepairstate"></span>
+          </div>
+          <pre class="oldreport" id="authrepairout"></pre>
+          <p class="hint" data-i18n="fix_index_hint"></p>
+          <div class="bulkrow">
+            <button class="btn small ghost" id="authindexdry" data-i18n="fix_index_dry">تجربة بلا كتابة</button>
+            <button class="btn" id="authindex" data-i18n="fix_index">أضف المؤلفين إلى فهرس البرنامج</button>
+            <span class="small muted" id="authindexstate"></span>
+          </div>
+          <pre class="oldreport" id="authindexout"></pre>
+          <p class="hint" data-i18n="fix_sbook_hint">إعادة بناء فهرس اختيار كتاب (store/s_book) بأشكال الكلمات الكاملة لإصلاح بحث «ة» والهمزات بدون مسافة.</p>
+          <div class="bulkrow">
+            <button class="btn small ghost" id="sbooksyncdry" data-i18n="fix_index_dry">تجربة بلا كتابة</button>
+            <button class="btn" id="sbooksync" data-i18n="fix_sbook">تحديث فهرس أسماء الكتب (اختيار كتاب)</button>
+            <span class="small muted" id="sbooksyncstate"></span>
+          </div>
+          <pre class="oldreport" id="sbooksyncout"></pre>
+        </div>
+
+        <div class="card pad danger" id="nukebox">
+          <h3 class="subhead" data-i18n="nuke_title">مكتبة جديدة من الصفر</h3>
+          <p class="hint" data-i18n="nuke_hint"></p>
+          <div class="bulkrow">
+            <label class="field rowfield">
+              <span data-i18n="nuke_cat">قسم واحد يبقى</span>
+              <input type="text" id="nukecat" value="عام" style="width:140px">
+            </label>
+            <label class="field rowfield">
+              <span data-i18n="nuke_confirm_lbl">اكتب «حذف» للتأكيد</span>
+              <input type="text" id="nukeconfirm" style="width:90px" autocomplete="off">
+            </label>
+            <button class="btn danger" id="nukebtn" data-i18n="nuke_go">امسح المكتبة</button>
+            <span class="small muted" id="nukestate"></span>
+          </div>
+          <pre class="oldreport" id="nukeout"></pre>
+        </div>
+      </section>
+
+      <section id="tab-integrity" class="tabpane" style="display:none">
+        <div class="pagewrap">
+          <h2 class="page" data-i18n="int_title">فحص المكتبة</h2>
+          <p class="hint" data-i18n="int_hint">مشاكل تمنع ظهور بعض الكتب أو تسبب تكرارًا. اضغط على العدد لعرض الكتب.</p>
+          <div class="toolbar">
+            <button class="btn" id="rerun" data-i18n="rerun_check">إعادة الفحص</button>
+            <button class="btn" id="reloadlog" data-i18n="reload_log">تحديث سجل الأخطاء</button>
+            <button class="btn primary" id="sbooksync2" data-i18n="fix_sbook">تحديث فهرس أسماء الكتب (اختيار كتاب)</button>
+            <span class="small muted" id="sbooksync2state"></span>
+          </div>
+          <div class="banner">
+            <span class="bicon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7.4 7 9 4-1.6 7-5 7-9V6z"/><path d="M9.5 12h5M12 9.5v5"/></svg></span>
+            <div id="diaghint">للتشخيص الكامل في الطرفية: <code>./run.sh --diagnose</code> — ولاختبار كل عمليات الحفظ على نسخة من مكتبتك: <code>./run.sh --selftest</code>.</div>
+          </div>
+          <div class="card checks" id="checks"></div>
+          <h3 class="subhead" data-i18n="log_title">سجل الأخطاء (editor.log)</h3>
+          <p class="hint" id="logpath">—</p>
+          <div class="card"><pre id="errorlog" class="logbox">—</pre></div>
+        </div>
+      </section>
+
+      <!-- ================= backups ================= -->
+      <section id="tab-backups" class="tabpane" style="display:none">
+        <div class="pagewrap">
+          <h2 class="page" data-i18n="bak_title">النسخ الاحتياطي والتراجع</h2>
+          <p class="hint" data-i18n="bak_hint">مع كل تعديل يأخذ المحرر نسخة كاملة من master.db. استعادة نسخة تُرجع المكتبة كما كانت في تلك اللحظة.</p>
+          <div class="toolbar">
+            <button class="btn primary" id="baknow" data-i18n="now">خذ نسخة الآن</button>
+            <label class="field rowfield">
+              <span data-i18n="keep">عدد النسخ المحفوظة</span>
+              <input type="number" id="bakkeep" min="1" max="200" style="width:82px">
+            </label>
+            <label class="checkline"><input type="checkbox" id="autoindex"> <span data-i18n="auto_index">تحديث فهرس البحث تلقائيًا</span></label>
+            <button class="btn" id="savesettings" data-i18n="save">حفظ</button>
+          </div>
+          <div class="card">
+            <table class="grid" id="baktable">
+              <thead><tr><th data-i18n="file_col">الملف</th><th class="num" data-i18n="size">الحجم</th><th data-i18n="time">الوقت</th><th class="col-act"></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 4.11.14: «مكتبة جديدة من الصفر» from the LIBRARY tab too. Same endpoint, same backup,
+     same report — the dialog exists so the action is not implemented twice. -->
+<div class="modal" id="nukedlg" style="display:none">
+  <div class="modalbox">
+    <header>
+      <h3 data-i18n="nuke_title">مكتبة جديدة من الصفر</h3>
+      <button class="iconbtn" id="nukex" title="إغلاق" data-i18n-title="close">✕</button>
+    </header>
+    <div class="modalbody">
+      <p class="hint" data-i18n="nuke_hint"></p>
+      <div class="row tight" style="margin-bottom:8px">
+        <span data-i18n="nuke_cat">قسم واحد يبقى</span>
+        <input type="text" id="nuke2cat" value="عام" style="width:150px">
+      </div>
+      <div class="row tight" style="margin-bottom:8px">
+        <span data-i18n="nuke_confirm_lbl">اكتب «حذف» للتأكيد</span>
+        <input type="text" id="nuke2confirm" style="width:100px" autocomplete="off">
+      </div>
+      <p class="small muted" data-i18n="nuke_close_app"></p>
+      <pre class="oldreport" id="nuke2out"></pre>
+    </div>
+    <footer>
+      <span class="small muted" id="nuke2state"></span>
+      <button class="btn ghost" id="nukecancel" data-i18n="cancel">إلغاء</button>
+      <button class="btn danger" id="nuke2btn" data-i18n="nuke_go">امسح المكتبة</button>
+    </footer>
+  </div>
+</div>
+
+<!-- 4.5: merge the selected books into one book; every source becomes a heading -->
+<div class="modal" id="mergedlg" style="display:none">
+  <div class="modalbox">
+    <header>
+      <h3 data-i18n="merge_title">دمج الكتب المحددة في كتاب واحد</h3>
+      <button class="iconbtn" id="mergex" title="إغلاق">✕</button>
+    </header>
+    <div class="modalbody">
+      <p class="small muted" data-i18n="merge_hint"></p>
+      <div class="mergelist" id="mergelist"></div>
+      <div class="mergegrid">
+        <label class="field">
+          <span data-i18n="merge_name">اسم الكتاب الجديد</span>
+          <input type="text" id="mergename" autocomplete="off">
+        </label>
+        <label class="field">
+          <span data-i18n="merge_author">المؤلف</span>
+          <span class="inline">
+            <input type="text" id="mergeauthor" list="authorhints" autocomplete="off"
+                   data-i18n-ph="ph_author_pick" placeholder="مؤلف جديد أو موجود — أو اختر من القائمة">
+            <button class="btn small" id="mergeauthorpick" data-i18n="pick_author">قائمة</button>
+          </span>
+          <span class="small muted" id="mergeauthorstate"></span>
+        </label>
+        <label class="field">
+          <span data-i18n="merge_category">القسم</span>
+          <select id="mergecat"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="merge_date">السنة</span>
+          <input type="text" id="mergedate" inputmode="numeric">
+        </label>
+      </div>
+      <label class="checkline"><input type="checkbox" id="mergeparts">
+        <span data-i18n="merge_parts">كل كتاب مصدر جزءًا (جزء 1، 2، 3 …)</span></label>
+      <div class="bulkrow mergesources">
+        <span class="small muted" data-i18n="merge_sources">الكتب الأصلية بعد الدمج:</span>
+        <label class="checkline"><input type="radio" name="mergesrc" value="keep" checked>
+          <span data-i18n="merge_keep">اتركها كما هي</span></label>
+        <label class="checkline"><input type="radio" name="mergesrc" value="hide">
+          <span data-i18n="merge_hide">أخفِها</span></label>
+        <label class="checkline"><input type="radio" name="mergesrc" value="delete">
+          <span data-i18n="merge_delete">احذفها</span></label>
+      </div>
+      <div class="mergecounts small" id="mergecounts"></div>
+      <div class="authorpick" id="mergeauthorpanel" style="display:none"></div>
+    </div>
+    <footer>
+      <button class="btn" id="mergecancel" data-i18n="cancel">إلغاء</button>
+      <button class="btn" id="mergepreview" data-i18n="merge_preview">معاينة</button>
+      <button class="btn primary" id="mergerun" data-i18n="merge_run">دمج</button>
+    </footer>
+  </div>
+</div>
+
+<!-- Move book(s) to another author / Merge author into another author -->
+<div class="modal" id="authmovedlg" style="display:none">
+  <div class="modalbox authmovebox">
+    <header>
+      <h3 id="authmovetitle" data-i18n="auth_move_modal_title">نقل إلى مؤلف آخر</h3>
+      <button class="iconbtn" id="authmovex" title="إغلاق" data-i18n-title="close">✕</button>
+    </header>
+    <div class="modalbody">
+      <div class="banner compact" id="authmoveinfo"></div>
+      <label class="field">
+        <span data-i18n="auth_move_pick_lbl">ابحث واختر المؤلف الهدف</span>
+        <input type="search" id="authmovesearch" autocomplete="off" placeholder="اكتب اسم المؤلف أو رقمه…" data-i18n-ph="ph_author_search">
+      </label>
+      <div class="authmovelist" id="authmovelist"></div>
+      <div class="small muted authmovepicked" id="authmovepicked"></div>
+      <div class="authmovenew" id="authmovenewbox">
+        <span class="small muted" data-i18n="auth_move_or_new">أو أنشئ مؤلفًا جديدًا لنقل الكتب إليه:</span>
+        <div class="row tight">
+          <input type="text" id="authmovenewname" autocomplete="off" placeholder="اسم مؤلف جديد…" data-i18n-ph="auth_new_name" style="flex:1;min-width:180px">
+          <input type="text" id="authmovenewdeath" list="deathhints" placeholder="الوفاة: 468 / معاصر" data-i18n-ph="ph_death" style="width:155px">
+        </div>
+      </div>
+      <label class="checkline small" id="authmovereplacewrap" style="margin-top:8px">
+        <input type="checkbox" id="authmovereplaceall">
+        <span data-i18n="auth_move_replace_all">اجعله المؤلف الوحيد للكتاب (إزالة المشاركين الآخرين إن وجدوا)</span>
+      </label>
+    </div>
+    <footer>
+      <button class="btn" id="authmovecancel" data-i18n="cancel">إلغاء</button>
+      <button class="btn primary" id="authmoverun" data-i18n="auth_move_confirm">تنفيذ النقل</button>
+    </footer>
+  </div>
+</div>
+
+<div class="catcombo-menu" id="bulkcatmenu" style="display:none" role="listbox"></div>
+<datalist id="authorhints"></datalist>
+<datalist id="deathhints">
+  <option value="معاصر"></option><option value="بعد "></option><option value="نحو "></option>
+  <option value="ق 4"></option><option value="ق 7"></option><option value="ق 12"></option>
+  <option value="2011 م"></option>
+</datalist>
+<div class="toastbox" id="toast"></div>
+<script src="ui/app.js?v=4.11.17"></script>
+</body>
+</html>
